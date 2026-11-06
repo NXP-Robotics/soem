@@ -41,7 +41,7 @@ enum
  * differentiate the route the packet traverses through the EtherCAT
  * segment. This is needed to find out the packet flow in redundant
  * configurations. */
-const uint16 priMAC[3] = { 0x0101, 0x0101, 0x0101 };
+const uint16 priMAC[3] = { 0x4E58, 0x5045, 0x0003 };
 /** Secondary source MAC address used for EtherCAT. */
 const uint16 secMAC[3] = { 0x0404, 0x0404, 0x0404 };
 
@@ -87,7 +87,7 @@ int ecx_setupnic(ecx_portt *port, const char *ifname, int secondary)
       }
    }
 
-   if (!port->port_pri) {
+   if (!port->port_init) {
       EC_PRINT("The ifname or dev_name is not found\r\n");
       return 0;
    }

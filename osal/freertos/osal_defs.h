@@ -13,11 +13,14 @@
 
 #include "FreeRTOS.h"
 #include "semphr.h"
-#include "board.h"
 
-#ifndef PACKED
+#ifndef PACKED_BEGIN
 #define PACKED_BEGIN
-#define PACKED          __PACKED    /* from CMSIS */
+#endif
+#ifndef PACKED
+#define PACKED          __attribute__((packed))    /* from CMSIS */
+#endif
+#ifndef PACKED_END
 #define PACKED_END
 #endif
 
@@ -41,6 +44,8 @@ struct timeval
     int32_t tv_sec;
     int32_t tv_usec;
 };
+
+#endif /* __NEWLIB__ */
 
 #ifndef timercmp
 #define timercmp(a, b, CMP)                              \
@@ -77,7 +82,6 @@ struct timeval
     } while (0)
 #endif
 
-#endif /* __NEWLIB__ */
 
 
 typedef SemaphoreHandle_t mtx_t;

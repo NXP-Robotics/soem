@@ -12,12 +12,17 @@
 
 #include <stdint.h>
 #include "osal_defs.h"
-#include "fsl_debug_console.h"
 
 /* General types */
+#ifndef PLATFORM_TYPES_H
 typedef uint8_t             boolean;
+#ifndef TRUE
 #define TRUE                1
+#endif
+#ifndef FALSE
 #define FALSE               0
+#endif
+#endif /* PLATFORM_TYPES_H */
 typedef int8_t              int8;
 typedef int16_t             int16;
 typedef int32_t             int32;

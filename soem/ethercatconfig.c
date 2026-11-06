@@ -11,7 +11,6 @@
  * the slaves can be auto configured with this module.
  */
 
-#define EC_DEBUG
 
 #include <stdio.h>
 #include <string.h>
